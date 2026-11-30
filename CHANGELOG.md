@@ -4,6 +4,8 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+## 5.1.8 (2026-11-30)
+
 - Point the `dotenvx` and `dotenvx-rails` gem homepages to the GitHub README.
 - Add a Rails Quickstart with Gemfile setup and automatic env loading.
 - Document the 5.x release history.
