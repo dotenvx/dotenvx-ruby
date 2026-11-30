@@ -14,9 +14,8 @@
 gem install dotenvx
 ```
 
-`index.rb`
-
 ```ruby
+# index.rb
 require "dotenvx"
 
 Dotenvx.load
