@@ -16,7 +16,7 @@ module Dotenvx
   class << self
     attr_accessor :instrumenter
 
-    def load(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false)
+    def load(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false, cwd: Dir.pwd)
       env, summary, secrets = parse_files(
         *filenames,
         overwrite: overwrite,
@@ -25,7 +25,8 @@ module Dotenvx
         convention: convention,
         environment: environment,
         key_files: key_files,
-        resolve_references: resolve_references
+        resolve_references: resolve_references,
+        cwd: cwd
       )
       changed = update(env, overwrite: overwrite)
       Output.install(secrets)
@@ -47,7 +48,7 @@ module Dotenvx
     end
     alias overload! overwrite!
 
-    def parse(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false)
+    def parse(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false, cwd: Dir.pwd)
       parse_files(
         *filenames,
         overwrite: overwrite,
@@ -56,7 +57,8 @@ module Dotenvx
         convention: convention,
         environment: environment,
         key_files: key_files,
-        resolve_references: resolve_references
+        resolve_references: resolve_references,
+        cwd: cwd
       ).first
     end
 
@@ -82,13 +84,13 @@ module Dotenvx
 
     private
 
-    def parse_files(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false)
+    def parse_files(*filenames, overwrite: false, ignore: [], strict: false, convention: nil, environment: nil, key_files: nil, resolve_references: false, cwd: Dir.pwd)
       filenames = filenames.flatten
       ignored_codes = Array(ignore).grep(String)
       ignored_codes << "MISSING_ENV_FILE" if ignore == true
       result = JSON.parse(Native.load_env(JSON.generate(
         sources: filenames.map { |filename| { type: "file", value: filename.to_s } },
-        cwd: Dir.pwd,
+        cwd: cwd,
         convention: convention,
         environment_name: environment,
         key_files: key_files.nil? ? nil : Array(key_files).map(&:to_s),

@@ -39,8 +39,16 @@ Then install it:
 bundle install
 ```
 
-Dotenvx automatically loads your `.env` files when your Rails app boots, before
+Dotenvx automatically loads your environment when your Rails app boots, before
 application configuration. You do not need to call `Dotenvx.load` yourself.
+
+Rails uses the same file selection as the other SDKs, with no automatic layering:
+`DOTENV_FILE` (or `DOTENV_PATH`) selects the files to load. Otherwise, exported
+private-key names select their matching files (for example,
+`DOTENV_PRIVATE_KEY_PRODUCTION` selects `.env.production`); without either,
+Dotenvx loads `.env`. `RAILS_ENV=production` alone does not select `.env.production`.
+Paths are resolved from your Rails app root. Layering is opt-in through
+`DOTENV_CONVENTION`.
 
 &nbsp;
 

@@ -39,7 +39,7 @@ module Dotenvx
     def load
       return if @loaded
 
-      Dotenvx.load(root.to_s, convention: "rails", environment: Rails.env.to_s)
+      Dotenvx.load(cwd: root.to_s, environment: Rails.env.to_s)
       @loaded = true
     end
 
