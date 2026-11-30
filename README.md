@@ -6,12 +6,19 @@
 * Commit
 * Ship
 
-[Install](https://dotenvx.com/docs/install) · [Quickstart](https://dotenvx.com/docs/quickstart)
+[Install](https://dotenvx.com/docs/install) · [Quickstart](#quickstart) · [Changelog](CHANGELOG.md)
 
 ## Quickstart
 
 ```sh
 gem install dotenvx
+```
+
+Create a `.env` file next to your Ruby script.
+
+```dotenv
+# .env
+HELLO=World
 ```
 
 ```ruby
@@ -21,6 +28,13 @@ require "dotenvx"
 Dotenvx.load
 
 puts "Hello #{ENV["HELLO"]}"
+```
+
+Run the script from that directory.
+
+```sh
+ruby index.rb
+# Hello World
 ```
 
 &nbsp;
@@ -68,14 +82,14 @@ $ dotenvx encrypt
 ◈ encrypted .env (039 BCA) via .env.keys ⛉
 ```
 
-*Commit* your encrypted `.env` files with your code. It's safe. Now you can securely share secrets through git.
+*Commit* the encrypted `.env` with your code. Keep the generated `.env.keys` file out of version control.
 
 ```sh
 $ git add .env
 $ git commit -m "encrypt .env"
 ```
 
-*Ship* your code and secrets together. Dotenvx uses your private key to decrypt and inject your secrets just-in-time to your code.
+*Ship* your code and secrets together. For this `.env` file, set `DOTENV_PRIVATE_KEY` in your deployment environment to the matching key from `.env.keys`. Dotenvx uses it when your app starts.
 
 ```sh
 $ ruby index.rb

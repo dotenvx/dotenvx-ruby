@@ -1,13 +1,13 @@
 {
   "repository": "https://github.com/dotenvx/forge",
-  "commit": "ae0468def09074b2067ef3ae4f7b3c84e969e6b8",
-  "tag": "ruby-v5.1.9",
-  "version": "5.1.9",
+  "commit": "a499d58801e22792be4d6dd5db47cb66475ea0b1",
+  "tag": "ruby-v5.1.10",
+  "version": "5.1.10",
   "gems": {
-    "dotenvx-5.1.9-aarch64-linux.gem": "fc6455245eaaf620f5d158d395b7516cb4b7a1b8959ff0aeca50d6a631791959",
-    "dotenvx-5.1.9-arm64-darwin.gem": "78afe1d8869a29de0f89a5bcbca8fcfb1403a5eaafe85edfc9f8378aa84f1992",
-    "dotenvx-5.1.9-x86_64-darwin.gem": "8bc9289dc07e4c767d06f4d98b2584b8bade6ad970604e36903c6eac5a0daf5c",
-    "dotenvx-5.1.9-x86_64-linux.gem": "e0fe5ae0d3e84ad727c7cf1770bb4c4afc0d3dfc1693cd7dd123403f935e3d0a",
-    "dotenvx-rails-5.1.9.gem": "10185bd7e90b432b219f34ec6863eb928d66d2cf7a99614857cade3acf0bc87b"
+    "dotenvx-5.1.10-aarch64-linux.gem": "6439b1b401a8f5846e6ff7a9b87728f02547898e297ec35a50ce1f8e59cb2872",
+    "dotenvx-5.1.10-arm64-darwin.gem": "d9bb3542f34c41ba32eb9609ba3f9eef3595170f85eeae9cc2e0241e0d8ba116",
+    "dotenvx-5.1.10-x86_64-darwin.gem": "eec16661d78c29595f7de443e7b08eca26c060762c29ca9b2c93c658d1c37de0",
+    "dotenvx-5.1.10-x86_64-linux.gem": "09a3b4ef2d1b2673a799e7ae3b8fb0fbe4133024a4657178ed6f98da7273ff3a",
+    "dotenvx-rails-5.1.10.gem": "c60f2f80eab92becd207c78acac940d1fc36dbbea8d0a49284ee5730b5562bce"
   }
 }

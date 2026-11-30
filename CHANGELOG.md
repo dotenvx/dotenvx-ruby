@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+## 5.1.10 (2026-11-30)
+
+- Add the example `.env` file and run command to the Ruby quickstart, and show how to supply its private key in production.
+
 ## 5.1.9 (2026-11-30)
 
 - **Behavior change:** Remove automatic Rails env-file layering. Rails now uses the shared SDK defaults: `DOTENV_FILE` / `DOTENV_PATH`, exported private-key file inference, then `.env`. Set `DOTENV_CONVENTION=rails` to opt back into Rails layering.
