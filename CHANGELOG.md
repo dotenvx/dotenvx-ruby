@@ -4,6 +4,99 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+- Point the `dotenvx` and `dotenvx-rails` gem homepages to the GitHub README.
+- Add a Rails Quickstart with Gemfile setup and automatic env loading.
+- Document the 5.x release history.
+
+## 5.1.7 (2026-11-24)
+
+- Accept Classic private keys with v3 public keys and ciphertext, and v3 private keys with Classic ciphertext.
+- Publish the tested native and Rails gems through the generated public distribution, with artifact identity and checksum verification.
+
+## 5.1.6 (2026-11-23)
+
+- **Breaking:** Discover configuration only as `Dotenv.toml` or `dotenv.toml`; remove the older `Dotenvx.toml` and `dotenvx.toml` fallbacks.
+- Update the shared primitives to 5.0.4.
+
+## 5.1.5 (2026-11-22)
+
+- Prefer `Dotenv.toml` and `dotenv.toml` for configuration, while retaining the previous filenames as fallbacks in this release.
+- Update the shared primitives to 5.0.3.
+
+## 5.1.4 (2026-11-22)
+
+- Look up private keys in both adjacent key files and the project's `.env.keys` file.
+- Update the shared primitives to 5.0.2.
+
+## 5.1.3 (2026-11-21)
+
+- Support the v3 public-key, private-key, and ciphertext formats.
+- Improve custody handling and matching of locally available private keys.
+- Update the shared primitives to 5.0.1.
+
+## 5.1.2 (2026-11-15)
+
+- Fix native output-redaction array handling across Ruby versions.
+
+## 5.1.1 (2026-11-15)
+
+- Redact configured secret values in Ruby output using the shared policy engine.
+
+## 5.1.0 (2026-11-14)
+
+- Add TOML configuration for validation, storage policy, and redaction through the shared loader. This release used `Dotenvx.toml` and `dotenvx.toml`.
+- Update the shared primitives to 5.0.0.
+
+## 5.0.10 (2026-11-14)
+
+- Update the shared primitives to 4.4.4.
+
+## 5.0.9 (2026-11-14)
+
+- Update the shared primitives to 4.4.3.
+
+## 5.0.8 (2026-11-14)
+
+- Support Armor server-side decryption through the CLI-delegated custody path.
+- Update the shared primitives to 4.4.2.
+
+## 5.0.7 (2026-11-13)
+
+- Improve injected-variable summaries.
+- Update the shared primitives to 4.4.1.
+
+## 5.0.6 (2026-11-13)
+
+- Improve absolute-path handling in file selection.
+- Refresh the Ruby Quickstart and usage documentation.
+
+## 5.0.5 (2026-11-13)
+
+- Refresh the gem description.
+
+## 5.0.4 (2026-11-13)
+
+- Rebuild the gems under a new release version; no additional Ruby source changes.
+
+## 5.0.3 (2026-11-13)
+
+- Add opt-in `op://` and `bw://` secret-reference resolution through the shared SDK.
+- Build against the primitives maintained inside Forge.
+
+## 5.0.2 (2026-11-12)
+
+- Honor `DOTENV_QUIET` when reporting injected variables.
+
+## 5.0.1 (2026-11-12)
+
+- Correct the RubyGems homepage and source repository metadata.
+
+## 5.0.0 (2026-11-12)
+
+- Move Ruby loading onto the shared `dotenvx-sdk` Rust engine, including common file selection, decryption, conventions, key files, and diagnostics.
+- Preserve the Ruby `Dotenvx.load`, `parse`, overwrite, and strict-loading APIs and the `dotenvx-rails` integration.
+- Version the native gem and Rails integration together from Forge.
+
 ## 4.0.5
 
 - Continue after parse and decryption errors by default, with strict and

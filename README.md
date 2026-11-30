@@ -26,6 +26,25 @@ puts "Hello #{ENV["HELLO"]}"
 
 &nbsp;
 
+## Rails Quickstart
+
+Add `dotenvx-rails` to your `Gemfile`:
+
+```ruby
+gem "dotenvx-rails"
+```
+
+Then install it:
+
+```sh
+bundle install
+```
+
+Dotenvx automatically loads your `.env` files when your Rails app boots, before
+application configuration. You do not need to call `Dotenvx.load` yourself.
+
+&nbsp;
+
 ## Usage
 
 *Install* dotenvx.
