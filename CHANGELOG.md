@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+## 5.1.11 (2026-12-01)
+
+- Build and test both Linux gems on Ubuntu 22.04 so they load on systems with glibc 2.35, including Heroku-22.
+
 ## 5.1.10 (2026-11-30)
 
 - Add the example `.env` file and run command to the Ruby quickstart, and show how to supply its private key in production.
