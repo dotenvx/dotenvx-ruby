@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+## 5.1.12 (2026-12-02)
+
+- Set a valid Mach-O install name in the macOS native gem so it loads on macOS versions that reject an empty name.
+
 ## 5.1.11 (2026-12-01)
 
 - Build and test both Linux gems on Ubuntu 22.04 so they load on systems with glibc 2.35, including Heroku-22.
