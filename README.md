@@ -115,3 +115,20 @@ The result is a system built entirely from primitives, developers already unders
 [Read the whitepaper →](https://dotenvx.com/dotenvx.pdf?v=README)
 
 &nbsp;
+
+## Primitives
+
+Use the same key operations as the CLI without loading files or environment variables:
+
+```ruby
+require "dotenvx/primitives"
+
+pair = Dotenvx::Primitives.keypair(algorithm: "mlkem768")
+public_key = Dotenvx::Primitives.derive(pair.fetch("private_key"))
+ciphertext = Dotenvx::Primitives.encrypt(public_key, "hello")
+plaintext = Dotenvx::Primitives.decrypt(pair.fetch("private_key"), ciphertext)
+Dotenvx::Primitives.public_key_algorithm(public_key) # => "mlkem768"
+```
+
+`secp256k1` is the default algorithm. Invalid keys, ciphertext, and unsupported
+algorithms raise `ArgumentError`. Algorithm detection returns `nil` for invalid keys.

@@ -40,4 +40,17 @@ Dir.mktmpdir("dotenvx-native-smoke-") do |directory|
   end
 end
 
+require "dotenvx/primitives"
+%w[secp256k1 mlkem768].each do |algorithm|
+  pair = Dotenvx::Primitives.keypair(algorithm: algorithm)
+  public_key = pair.fetch("public_key")
+  private_key = pair.fetch("private_key")
+  assert_equal(public_key, Dotenvx::Primitives.derive(private_key), "#{algorithm} derivation")
+  assert_equal(algorithm, Dotenvx::Primitives.public_key_algorithm(public_key), "algorithm detection")
+  ["", "short", "héllo 🔑", "hello\0world", "long " * 100].each do |plaintext|
+    ciphertext = Dotenvx::Primitives.encrypt(public_key, plaintext)
+    assert_equal(plaintext, Dotenvx::Primitives.decrypt(private_key, ciphertext), "#{algorithm} round trip")
+  end
+end
+
 puts "Native gem checks passed on Ruby #{RUBY_VERSION}"

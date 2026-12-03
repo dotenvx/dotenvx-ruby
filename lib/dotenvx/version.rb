@@ -1,3 +1,3 @@
 module Dotenvx
-  VERSION = "5.1.13"
+  VERSION = "5.1.14"
 end
