@@ -4,6 +4,10 @@ All notable changes to this project will be documented in this file. See [standa
 
 ## Unreleased
 
+## 5.1.13 (2026-12-03)
+
+- Add built-in ML-KEM-768/AES-256-GCM envelope support through the shared primitives and SDK, including Base64 public keys and private seeds.
+
 ## 5.1.12 (2026-12-02)
 
 - Set a valid Mach-O install name in the macOS native gem so it loads on macOS versions that reject an empty name.
